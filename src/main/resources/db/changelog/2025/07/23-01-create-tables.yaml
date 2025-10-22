@@ -1,0 +1,542 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1753450150296-1
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_assessment
+                  name: id
+                  type: UUID
+              - column:
+                  name: grade
+                  type: INT
+              - column:
+                  name: comment
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: ref
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: author
+                  type: VARCHAR(255)
+            tableName: assessment
+  - changeSet:
+      id: 1753450150296-2
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_class
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: summary
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: description
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: homework
+                  type: TEXT
+            tableName: class
+  - changeSet:
+      id: 1753450150296-3
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: assessments_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: class_id
+                  type: UUID
+            tableName: class_assessments
+  - changeSet:
+      id: 1753450150296-4
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: class_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: references_id
+                  type: UUID
+            tableName: class_references
+  - changeSet:
+      id: 1753450150296-5
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_group_data
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: DATETIME
+              - column:
+                  name: updated_at
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: scheduled_for
+                  type: DATETIME
+              - column:
+                  name: schedule_id
+                  type: UUID
+            tableName: group_data
+  - changeSet:
+      id: 1753450150296-6
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_group_data_members
+                  name: group_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_group_data_members
+                  name: members_id
+                  type: UUID
+            tableName: group_data_members
+  - changeSet:
+      id: 1753450150296-7
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_group_lesson
+                  name: group_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_group_lesson
+                  name: lesson_id
+                  type: UUID
+            tableName: group_lesson
+  - changeSet:
+      id: 1753450150296-8
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_meet
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: conference_ref
+                  type: VARCHAR(255)
+              - column:
+                  name: happened_at
+                  type: DATETIME
+              - column:
+                  name: status
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: scheduled_for
+                  type: DATETIME
+            tableName: meet
+  - changeSet:
+      id: 1753450150296-9
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_member
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: first_name
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: last_name
+                  type: VARCHAR(255)
+              - column:
+                  name: avatar
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: active
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: group_id
+                  type: UUID
+            tableName: member
+  - changeSet:
+      id: 1753450150296-10
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_reference
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: ref
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: type
+                  type: VARCHAR(255)
+            tableName: reference
+  - changeSet:
+      id: 1753450150296-11
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_schedule
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: timezone_identifier
+                  type: VARCHAR(255)
+              - column:
+                  name: group_id
+                  type: UUID
+            tableName: schedule
+  - changeSet:
+      id: 1753450150296-12
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: schedule_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: lessons_id
+                  type: UUID
+            tableName: schedule_lessons
+  - changeSet:
+      id: 1753450150296-13
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: schedule_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: meets_id
+                  type: UUID
+            tableName: schedule_meets
+  - changeSet:
+      id: 1753450150296-14
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: assessments_id
+            constraintName: uc_class_assessments_assessments
+            tableName: class_assessments
+  - changeSet:
+      id: 1753450150296-15
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: references_id
+            constraintName: uc_class_references_references
+            tableName: class_references
+  - changeSet:
+      id: 1753450150296-16
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: members_id
+            constraintName: uc_group_data_members_members
+            tableName: group_data_members
+  - changeSet:
+      id: 1753450150296-17
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: lessons_id
+            constraintName: uc_schedule_lessons_lessons
+            tableName: schedule_lessons
+  - changeSet:
+      id: 1753450150296-18
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: meets_id
+            constraintName: uc_schedule_meets_meets
+            tableName: schedule_meets
+  - changeSet:
+      id: 1753450150296-19
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: schedule_id
+            baseTableName: group_data
+            constraintName: FK_GROUP_DATA_ON_SCHEDULE
+            referencedColumnNames: id
+            referencedTableName: schedule
+  - changeSet:
+      id: 1753450150296-20
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: group_id
+            baseTableName: member
+            constraintName: FK_MEMBER_ON_GROUP
+            referencedColumnNames: id
+            referencedTableName: group_data
+  - changeSet:
+      id: 1753450150296-21
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: group_id
+            baseTableName: schedule
+            constraintName: FK_SCHEDULE_ON_GROUP
+            referencedColumnNames: id
+            referencedTableName: group_data
+  - changeSet:
+      id: 1753450150296-22
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: assessments_id
+            baseTableName: class_assessments
+            constraintName: fk_claass_on_assessment
+            referencedColumnNames: id
+            referencedTableName: assessment
+  - changeSet:
+      id: 1753450150296-23
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: class_id
+            baseTableName: class_assessments
+            constraintName: fk_claass_on_class_lesson
+            referencedColumnNames: id
+            referencedTableName: class
+  - changeSet:
+      id: 1753450150296-24
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: class_id
+            baseTableName: class_references
+            constraintName: fk_claref_on_class_lesson
+            referencedColumnNames: id
+            referencedTableName: class
+  - changeSet:
+      id: 1753450150296-25
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: references_id
+            baseTableName: class_references
+            constraintName: fk_claref_on_reference
+            referencedColumnNames: id
+            referencedTableName: reference
+  - changeSet:
+      id: 1753450150296-26
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: group_id
+            baseTableName: group_data_members
+            constraintName: fk_grodatmem_on_group
+            referencedColumnNames: id
+            referencedTableName: group_data
+  - changeSet:
+      id: 1753450150296-27
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: members_id
+            baseTableName: group_data_members
+            constraintName: fk_grodatmem_on_member
+            referencedColumnNames: id
+            referencedTableName: member
+  - changeSet:
+      id: 1753450150296-28
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: lesson_id
+            baseTableName: group_lesson
+            constraintName: fk_groles_on_class_lesson
+            referencedColumnNames: id
+            referencedTableName: class
+  - changeSet:
+      id: 1753450150296-29
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: group_id
+            baseTableName: group_lesson
+            constraintName: fk_groles_on_group
+            referencedColumnNames: id
+            referencedTableName: group_data
+  - changeSet:
+      id: 1753450150296-30
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: lessons_id
+            baseTableName: schedule_lessons
+            constraintName: fk_schles_on_class_lesson
+            referencedColumnNames: id
+            referencedTableName: class
+  - changeSet:
+      id: 1753450150296-31
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: schedule_id
+            baseTableName: schedule_lessons
+            constraintName: fk_schles_on_schedule
+            referencedColumnNames: id
+            referencedTableName: schedule
+  - changeSet:
+      id: 1753450150296-32
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: meets_id
+            baseTableName: schedule_meets
+            constraintName: fk_schmee_on_meet
+            referencedColumnNames: id
+            referencedTableName: meet
+  - changeSet:
+      id: 1753450150296-33
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: schedule_id
+            baseTableName: schedule_meets
+            constraintName: fk_schmee_on_schedule
+            referencedColumnNames: id
+            referencedTableName: schedule
+

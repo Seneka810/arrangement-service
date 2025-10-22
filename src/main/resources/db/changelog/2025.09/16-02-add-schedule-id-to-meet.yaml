@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-schedule-id-to-meet-table
+      author: admin
+      changes:
+        - addColumn:
+            tableName: meet
+            columns:
+              - column:
+                  name: schedule_id
+                  type: uuid
+                  constraints:
+                    nullable: true
+        - addForeignKeyConstraint:
+            baseTableName: meet
+            baseColumnNames: schedule_id
+            constraintName: fk_meet_schedule
+            referencedTableName: schedule
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            onUpdate: CASCADE
+        - createIndex:
+            tableName: meet
+            indexName: idx_meet_schedule_id
+            columns:
+              - column:
+                  name: schedule_id

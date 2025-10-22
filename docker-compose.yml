@@ -1,0 +1,132 @@
+services:
+  arrangement_service:
+    image: arrangement-service:latest
+    container_name: arrangement_service
+    ports:
+      - "8083:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres_arrangement:5432/${POSTGRES_DB}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9090
+      - APP_HEALTH_KAFKA_BOOTSTRAP_SERVERS=kafka:9090
+      - KEYCLOAK_ISSUER_URI=http://keycloak:8080/realms/iprody
+    networks:
+      - dev_network
+    depends_on:
+      - postgres
+      - kafka
+
+  notification_service:
+    image: notification-service:latest
+    container_name: notification_service
+    ports:
+      - "8084:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres_arrangement:5433/${POSTGRES_DB}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9090
+      - APP_HEALTH_KAFKA_BOOTSTRAP_SERVERS=kafka:9090
+      - KEYCLOAK_ISSUER_URI=http://keycloak:8080/realms/iprody
+    networks:
+      - dev_network
+    depends_on:
+      - postgres-notifications
+      - kafka
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3
+    container_name: keycloak_arrangement
+    command: start-dev
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME=${KEYCLOAK_ADMIN}
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=${KEYCLOAK_ADMIN_PASSWORD}
+      - KC_HOSTNAME_STRICT=false
+      - KC_PROXY=edge
+    ports:
+      - "8081:8080"
+    networks:
+      - dev_network
+
+  postgres:
+    image: postgres:17.5
+    container_name: postgres_arrangement
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=groups
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dev_network
+
+  postgres-notifications:
+    image: postgres:17.5
+    container_name: postgres_notifications
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=notifications
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_notifications:/var/lib/postgresql/data
+    networks:
+      - dev_network
+
+  kafka:
+    image:  apache/kafka:4.0.0
+    container_name: kafka_arrangement
+    environment:
+      - KAFKA_NODE_ID=1
+      - KAFKA_PROCESS_ROLES=broker,controller
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9091
+      - KAFKA_LISTENERS=PLAINTEXT://:9090,CONTROLLER://:9091,EXTERNAL://:9092
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9090,EXTERNAL://localhost:9092
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      - KAFKA_INTER_BROKER_PROTOCOL_VERSION=3.6-IV2
+      - CLUSTER_ID=3457dd59-5f1d-44f6-8b8d-5791d5eb87df
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1
+    ports:
+      - "9092:9092"
+    volumes:
+      - kafka_data:/tmp/kraft-combined-logs
+    networks:
+      - dev_network
+    depends_on:
+      - postgres
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    depends_on:
+      - kafka
+    ports:
+      - "8082:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=local
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9090
+      - DYNAMIC_CONFIG_ENABLED=true
+    networks:
+      - dev_network
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+networks:
+  dev_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  postgres_data_notifications:
+  kafka_data:

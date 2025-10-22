@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-member-roles-table
+      author: your_name_here
+      changes:
+        - createTable:
+            tableName: member_roles
+            columns:
+              - column:
+                  name: member_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            columnNames: member_id, role
+            tableName: member_roles
+        - addForeignKeyConstraint:
+            constraintName: fk_member_roles_member
+            baseTableName: member_roles
+            baseColumnNames: member_id
+            referencedTableName: member
+            referencedColumnNames: id

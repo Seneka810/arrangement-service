@@ -1,0 +1,185 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/lms/arrangement-service
+  ssl:
+    enabled: false
+    key-store-type: PKCS12
+    key-store: classpath:security/keystore.p12
+    key-store-password: ${KEY_STORE_PASS:changeit}
+    protocol: TLS
+    enabled-protocols: TLSv1.2
+spring:
+  application:
+    name: arrangement-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/groups
+    username: postgres
+    password: ${POSTGRES_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        delivery:
+          timeout:
+            ms: 120000
+        linger:
+          ms: 0
+        request:
+          timeout:
+            ms: 30000
+        enable:
+          idempotence: true
+        max:
+          in:
+            flight:
+              requests:
+                per:
+                  connection: 5
+    consumer:
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      group-id: member-add-events
+      properties:
+        spring:
+          deserializer:
+            value:
+              delegate:
+                class: org.springframework.kafka.support.serializer.JsonDeserializer
+          json:
+            value:
+              default:
+                type: iprody.arrangementservice.common.event.model.MemberAddEvent
+            trusted:
+              packages: iprody.arrangementservice.common.event.model.MemberAddEvent
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/iprody}
+          jwk-set-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/iprody}/protocol/openid-connect/certs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always
+      status:
+        http-mapping:
+          up: 200
+          unknown: 424
+          out_of_service: 424
+          down: 500
+  health:
+    db:
+      enabled: false
+    diskspace:
+      enabled: false
+    ping:
+      enabled: false
+
+logging:
+  level:
+    root: info
+    iprody.arrangementservice: info
+springdoc:
+  api-docs:
+    enabled: true
+
+app:
+  health:
+    http-status-label: httpStatus
+    response-time-label: responseTimeMs
+    status-label: status
+    checked-label: checked
+    components-label: components
+    details-label: details
+    status-details-label: statusDetails
+    name-label: name
+    build-time-label: buildTime
+    version-label: version
+    components-merged-count-label: componentsMergedCount
+    poll-interval-ms: 30000
+    webclient-health-url: /actuator/health
+    db:
+      name-label: Database
+      status-success: PostgreSQL is running
+      status-unknown: PostgreSQL responded but reported invalid connection
+      status-error: PostgreSQL is down
+      validation-timeout-seconds: 2
+    kafka:
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      timeout-ms: 2000
+      cluster-id-label: clusterId
+      nodes-label: nodes
+      bootstrap-servers-label: bootstrapServers
+    cert:
+      key-store-location: ${server.ssl.key-store:}
+      key-store-password: ${server.ssl.key-store-password:}
+      key-store-type: ${server.ssl.key-store-type:}
+  page-size:
+    ten: 10
+    twenty-five: 25
+    fifty: 50
+  group-label:
+    start-date: scheduledFor
+    name: name
+    members: members
+    member-roles: roles
+    member-id: id
+  service:
+    name: arrangement-service
+    version: ${build.version:}
+    build-time: ${build.time:${app.build-time:}}
+    nanoseconds-per-millisecond: 1_000_000
+    label: service-name
+  course-service-url:
+    context-path: ${COURSE_SERVICE_URL:http://127.0.0.1:8084}/api/lms/course-service
+    fetch-courses: /courses
+  user-profile-service-url:
+    context-path: ${USER_PROFILE_SERVICE_URL:http://127.0.0.1:8085}/api/auth/user-profile-service
+    fetch-user: /users/{id}
+    fetch-users-list: /users/list/{ids}
+  notification-service-url:
+    context-path: ${NOTIFICATION_SERVICE_URL:http://127.0.0.1:8086}/api/lms/notification-service
+    send-notification: /notifications
+  exception:
+    group-not-found: Group not found
+    member-not-found: Member not found
+    schedule-not-found: Schedule not found
+    courses-not-found: "Not found courses with ids: "
+    schedule-already-assigned: Group already has a schedule assigned
+    notification-service-error: Configuration for notification has not been created
+  trace-id:
+    header: X-Trace-Id
+    label: traceId
+  jwt:
+    roles-label: roles
+    resource-access-label: resource_access
+  kafka-producer:
+    notification-topic: notification-created-events-topic
+  scheduler:
+    notification-interval-events: 0 0 9 * * *

@@ -1,0 +1,52 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:15:///testdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: create-drop
+  liquibase:
+    enabled: true
+  task:
+    scheduling:
+      enabled: false
+
+app:
+  health:
+    http-status-label: httpStatus
+    poll-interval-ms: 30000
+  page-size:
+    ten: 10
+    twenty-five: 25
+    fifty: 50
+  group-label:
+    start-date: scheduledFor
+    name: name
+    members: members
+    member-roles: roles
+    member-id: id
+  trace-id:
+    header: X-Trace-Id
+    label: traceId
+  service:
+    name: arrangement-service
+    version: ${build.version:}
+    build-time: ${build.time:${app.build-time:}}
+    nanoseconds-per-millisecond: 1_000_000
+    label: service-name
+  course-service-url:
+    context-path: ${COURSE_SERVICE_URL:http://localhost:8084}/api/lms/course-service
+    fetch-courses: /courses
+  user-profile-service-url:
+    context-path: ${USER_PROFILE_SERVICE_URL:http://localhost:8085}/api/auth/user-profile-service
+    fetch-user: /users/{id}
+    fetch-users-list: /users/list/{ids}
+  notification-service-url:
+    context-path: ${NOTIFICATION_SERVICE_URL:http://127.0.0.1:8086}/api/lms/notification-service
+    send-notification: /notifications
+  kafka-producer:
+    notification-topic: notification-created-events-topic
+  scheduler:
+    notification-interval-events: 0 0 9 * * *
